@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - KostReficy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #FF1493;
+            --light-pink: #FFB6C1;
+            --rose: #FF69B4;
+            --white: #FFFFFF;
+            --dark: #333333;
+            --gray: #F5F5F5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background: var(--gray);
+        }
+
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-pink), var(--rose));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            margin-left: 2rem;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary-pink), var(--rose));
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: var(--primary-pink);
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .section p {
+            line-height: 2;
+            font-size: 1.1rem;
+            color: #555;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 30px;
+            background: var(--gray);
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .value-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .value-card h3 {
+            color: var(--primary-pink);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 30px;
+            background: var(--gray);
+            border-radius: 15px;
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary-pink), var(--rose));
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .team-member h4 {
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .team-member p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-pink), var(--rose));
+            padding: 60px 40px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .btn-cta {
+            background: white;
+            color: var(--primary-pink);
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            transition: transform 0.3s;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">🌸 KostReficy</a>
+            <div class="nav-links">
+                <a href="index.html">Beranda</a>
+                <a href="kamar.php">Cari Kamar</a>
+                <a href="about.html">Tentang</a>
+                <a href="kontak.php">Kontak</a>
+                <a href="login.php">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="hero">
+        <h1>🌸 Tentang KostReficy</h1>
+        <p>Platform Kost Khusus Putri Terpercaya di Indonesia</p>
+    </div>
+
+    <!-- Container -->
+    <div class="container">
+        <!-- About Section -->
+        <div class="section">
+            <h2>Siapa Kami?</h2>
+            <p>
+                KostReficy adalah platform digital yang menghubungkan pemilik kost dengan calon penyewa khusus putri di seluruh Indonesia. 
+                Kami berkomitmen untuk menyediakan solusi pencarian kost yang aman, nyaman, dan terpercaya bagi para wanita muda, 
+                terutama mahasiswi dan wanita pekerja.
+            </p>
+            <p>
+                Didirikan dengan visi menciptakan ekosistem hunian yang lebih baik, KostReficy hadir sebagai jembatan 
+                antara penyedia dan pencari kost dengan sistem yang transparan, mudah digunakan, dan mengutamakan keamanan.
+            </p>
+        </div>
+
+        <!-- Mission Section -->
+        <div class="section">
+            <h2>Misi Kami</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">🎯</div>
+                    <h3>Kepercayaan</h3>
+                    <p>Membangun kepercayaan antara pemilik dan penyewa dengan sistem verifikasi yang ketat</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">🔒</div>
+                    <h3>Keamanan</h3>
+                    <p>Menjamin keamanan data dan transaksi setiap pengguna platform kami</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">💡</div>
+                    <h3>Inovasi</h3>
+                    <p>Terus berinovasi untuk memberikan pengalaman terbaik dalam mencari kost</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>Kemitraan</h3>
+                    <p>Membangun hubungan jangka panjang dengan pemilik dan penyewa kost</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Why Choose Us -->
+        <div class="section">
+            <h2>Mengapa Memilih KostReficy?</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">✅</div>
+                    <h3>Terverifikasi</h3>
+                    <p>Semua kost telah melalui proses verifikasi ketat untuk memastikan kualitas dan keamanan</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">💰</div>
+                    <h3>Transparan</h3>
+                    <p>Harga jelas tanpa biaya tersembunyi, semua informasi lengkap dan akurat</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">📱</div>
+                    <h3>Mudah Digunakan</h3>
+                    <p>Interface yang user-friendly dan dapat diakses kapan saja, di mana saja</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">💬</div>
+                    <h3>Responsive</h3>
+                    <p>Tim support yang siap membantu Anda 24/7 untuk setiap pertanyaan dan kendala</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Section -->
+        <div class="section">
+            <h2>Tim Kami</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-avatar">👩</div>
+                    <h4>Revalina Djavar</h4>
+                    <p>Founder & CEO</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="team-avatar">👩</div>
+                    <h4>Phoebe Timewu</h4>
+                    <p>Chief Operations Officer</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="team-avatar">👩</div>
+                    <h4>Christy Sumampouw</h4>
+                    <p>Head of Marketing</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2>Siap Menemukan Kost Impian Anda?</h2>
+            <p style="color: white; opacity: 0.9;">Bergabunglah dengan ribuan wanita yang telah menemukan kost nyaman bersama KostReficy</p>
+            <a href="kamar.php" class="btn-cta">🔍 Mulai Cari Kost</a>
+        </div>
+    </div>
+</body>
+</html>
